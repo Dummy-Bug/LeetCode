@@ -1,21 +1,19 @@
 class Solution {
     public int minAllOneMultiple(int k) {
-
-        Set<Integer> set = new HashSet<>();
         
-        int num = 1;
-        int totalDigits = 0;
+        Set<Integer> set = new HashSet<>();
 
-        while(true){
+        int digits = 1;
+        int remainder = 1;
 
-            int mod = num%k;
-            if (mod == 0) return totalDigits + 1;
-            
-            if (set.contains(mod)) return -1;
-            set.add(mod);
+        while (true){
+            int dividend = remainder * 10 + 1;
+            digits++;
+            remainder = dividend % k;
+            if (set.contains(remainder)) return -1;
+            set.add(remainder);
+            if(remainder == 0) return digits;
 
-            num = num*10 + 1;
-            totalDigits += 1;
         }
     }
 }
