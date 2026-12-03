@@ -1,63 +1,49 @@
 class Solution {
     public boolean areSentencesSimilar(String sentence1, String sentence2) {
-
-        String [] s1;
-        String [] s2;
-
-        if (sentence1.length() < sentence2.length()){
-            s1 = sentence1.split(" ");
-            s2 = sentence2.split(" ");
-        }
-        else {
-            s1 = sentence2.split(" ");
-            s2 = sentence1.split(" ");
-        }
-
-        int m = s1.length;
-        int n = s2.length;
-
         
-        int prefixLength = 0;
-        int suffixLength = 0;
+        if (sentence1.equals(sentence2)) return true;
+
+        String s1 = sentence1.length() > sentence2.length() ?  sentence1 : sentence2;
+        String s2 = sentence1.equals(s1) ? sentence2 : sentence1;
+
+        Set<String> set = new HashSet<>();
+
+        String [] s1Arr = s1.split(" ");
+        for (String word : s1Arr){
+            set.add(word);
+        }
+
+        String [] s2Arr = s2.split(" ");
+        for (String word : s2Arr){
+            if (!set.contains(word)) return false;
+        }
 
         int i = 0;
-        while(i < m){
-            String w1 = s1[i];
-            String w2 = s2[i];
+        while ( i < s2Arr.length){
 
-            if (!w1.equals(w2)){
-                break;
+            if (s1Arr[i].equals(s2Arr[i])){
+                i++;
+                continue;
             }
-            prefixLength++;
-            i++;
-        }
-        
-        if (prefixLength == m){
-            return true;
-        }
 
-        int j = m - 1;
-        int k = n - 1;
-        while (j >= prefixLength){
-            
-            String w1 = s1[j];
-            String w2 = s2[k];
-
-            if (!w1.equals(w2)){
-                break;
+            int j = i + 1;
+            while( j < s1Arr.length ){
+                
+                if (s1Arr[j].equals(s2Arr[i])){
+                   
+                    break;
+                }
+                j++;
             }
-            suffixLength++;
-            j--;
-            k--;
-        }
+            if (j == s1Arr.length) return false;
 
-        if (suffixLength == m){
-            return true;
-        }
+            while ( j < s1Arr.length){
+                if (Arrays.equals(s1Arr, j, s1Arr.length, s2Arr, i, s2Arr.length)) return true;
+                j++;
+            }
+            return false;
 
-        if (prefixLength + suffixLength == m){
-            return true;
         }
-        return false;
+        return true;
     }
 }
