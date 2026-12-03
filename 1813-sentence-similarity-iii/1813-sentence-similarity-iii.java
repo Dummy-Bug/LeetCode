@@ -1,49 +1,26 @@
 class Solution {
     public boolean areSentencesSimilar(String sentence1, String sentence2) {
-        
-        if (sentence1.equals(sentence2)) return true;
 
-        String s1 = sentence1.length() > sentence2.length() ?  sentence1 : sentence2;
-        String s2 = sentence1.equals(s1) ? sentence2 : sentence1;
+        String[] words1 = sentence1.split(" ");
+        String[] words2 = sentence2.split(" ");
 
-        Set<String> set = new HashSet<>();
-
-        String [] s1Arr = s1.split(" ");
-        for (String word : s1Arr){
-            set.add(word);
-        }
-
-        String [] s2Arr = s2.split(" ");
-        for (String word : s2Arr){
-            if (!set.contains(word)) return false;
+        if (words1.length > words2.length) {
+            return areSentencesSimilar(sentence2, sentence1);
         }
 
         int i = 0;
-        while ( i < s2Arr.length){
+        int n1 = words1.length;
+        int n2 = words2.length;
 
-            if (s1Arr[i].equals(s2Arr[i])){
-                i++;
-                continue;
-            }
-
-            int j = i + 1;
-            while( j < s1Arr.length ){
-                
-                if (s1Arr[j].equals(s2Arr[i])){
-                   
-                    break;
-                }
-                j++;
-            }
-            if (j == s1Arr.length) return false;
-
-            while ( j < s1Arr.length){
-                if (Arrays.equals(s1Arr, j, s1Arr.length, s2Arr, i, s2Arr.length)) return true;
-                j++;
-            }
-            return false;
-
+        while (i < n1 && words1[i].equals(words2[i])) {
+            i++;
         }
-        return true;
+
+        int j = 0; 
+        while (j < n1 - i && words1[n1 - 1 - j].equals(words2[n2 - 1 - j])) {
+            j++;
+        }
+        
+        return i + j == n1;
     }
 }
