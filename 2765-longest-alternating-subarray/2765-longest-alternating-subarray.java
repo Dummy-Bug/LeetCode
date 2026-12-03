@@ -1,36 +1,35 @@
 class Solution {
     public int alternatingSubarray(int[] nums) {
         
-        int right = 1;
-        int left = 0;
         int maxLength = -1;
+        int left = 0;
+        boolean positive = true;
 
-        while (right < nums.length){
+        for (int right = 1; right < nums.length; right++){
 
-            if (left == right) {
-                right = right + 1;
+            if (nums[right] - nums[right - 1] == 1){
+                
+                if (positive){
+                    maxLength = Math.max(maxLength , right - left + 1);
+                    positive = false;
+                }
+                
+                else {
+                    left = right - 1;
+                }
                 continue;
             }
-            
-            if (((right - left)&1) == 0){
+            else if (nums[right] - nums[right - 1] == -1){
+                if (!positive){
+                    maxLength = Math.max(maxLength , right - left + 1);
+                    positive = true;
+                    continue;
+                }
+            }
+            left = right;
+            positive = true;
 
-                if (nums[right] - nums[left] == 0){
-                    maxLength = Math.max(right - left + 1 , maxLength);
-                    right++;
-                }
-                else {
-                    left = (left == right - 1) ? right : right - 1;
-                }
-            }
-            else{
-                if (nums[right] - nums[left] == 1){
-                    maxLength = Math.max(right - left + 1, maxLength);
-                    right++;
-                }
-                else {
-                    left = (left == right - 1) ? right : right - 1;
-                }
-            }
+
         }
         return maxLength;
     }
