@@ -1,25 +1,36 @@
 class Solution {
     public long calculateScore(String s) {
-          
-          Deque<Integer>[] st = new ArrayDeque[26];
-          
-          for (int i = 0; i < 26; i++){
-                st[i] = new ArrayDeque<>();
+
+        long count = 0;
+        
+        Map<Integer,Deque<Integer>> map = new HashMap<>();
+
+        for (int i = 0; i < s.length(); i++){
+            
+            char ch = s.charAt(i);
+
+            int index = ch - 'a';
+            int mirrorIndex = 'z' - ch;
+
+            if (!map.containsKey(mirrorIndex)){
+
+                Deque<Integer> stack = map.getOrDefault(index  , new ArrayDeque<>());
+                stack.push(i);
+                map.put(index, stack);
+                continue;
             }
+            
+            Deque<Integer> stack = map.get(mirrorIndex);
+            
+            int top = stack.pop();
 
-          long count = 0;
-          for (int i = 0; i < s.length(); i++) {
-              
-              int c = s.charAt(i) - 'a';
-              int m = 25 - c;  
-
-              if (!st[m].isEmpty()){
-                count += i - st[m].pop();
-              }
-              else {
-                st[c].push(i);
-              }
-          }
-          return count;
-      }
+            count += i - top;
+            if (stack.isEmpty()){
+                map.remove(mirrorIndex);
+            }else{
+                map.put(mirrorIndex , stack);
+            }
+        }
+        return count;
+    }
 }
