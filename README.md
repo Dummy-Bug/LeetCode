@@ -74,6 +74,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0735-asteroid-collision](https://github.com/Dummy-Bug/LeetCode/tree/master/0735-asteroid-collision) |
 | [0739-daily-temperatures](https://github.com/Dummy-Bug/LeetCode/tree/master/0739-daily-temperatures) |
 | [0740-delete-and-earn](https://github.com/Dummy-Bug/LeetCode/tree/master/0740-delete-and-earn) |
+| [0789-escape-the-ghosts](https://github.com/Dummy-Bug/LeetCode/tree/master/0789-escape-the-ghosts) |
 | [0809-expressive-words](https://github.com/Dummy-Bug/LeetCode/tree/master/0809-expressive-words) |
 | [0822-card-flipping-game](https://github.com/Dummy-Bug/LeetCode/tree/master/0822-card-flipping-game) |
 | [0846-hand-of-straights](https://github.com/Dummy-Bug/LeetCode/tree/master/0846-hand-of-straights) |
@@ -565,6 +566,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0342-power-of-four](https://github.com/Dummy-Bug/LeetCode/tree/master/0342-power-of-four) |
 | [0477-total-hamming-distance](https://github.com/Dummy-Bug/LeetCode/tree/master/0477-total-hamming-distance) |
 | [0779-k-th-symbol-in-grammar](https://github.com/Dummy-Bug/LeetCode/tree/master/0779-k-th-symbol-in-grammar) |
+| [0789-escape-the-ghosts](https://github.com/Dummy-Bug/LeetCode/tree/master/0789-escape-the-ghosts) |
 | [0877-stone-game](https://github.com/Dummy-Bug/LeetCode/tree/master/0877-stone-game) |
 | [1442-count-triplets-that-can-form-two-arrays-of-equal-xor](https://github.com/Dummy-Bug/LeetCode/tree/master/1442-count-triplets-that-can-form-two-arrays-of-equal-xor) |
 | [1573-number-of-ways-to-split-a-string](https://github.com/Dummy-Bug/LeetCode/tree/master/1573-number-of-ways-to-split-a-string) |
