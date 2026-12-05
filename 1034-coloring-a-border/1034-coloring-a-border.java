@@ -1,53 +1,55 @@
 class Solution {
 
-    private boolean isValid(int r, int c, int m, int n) {
-        if (r >= m || r < 0 || c >= n || c < 0)
-            return false;
+    private boolean isValid(int r , int c , int m , int n){
+        if (r < 0 || c < 0 || r >= m || c >= n) return false;
         return true;
     }
 
     public int[][] colorBorder(int[][] grid, int row, int col, int color) {
-        
-        int [][] neighbors = new int [][]{{0,-1},{0,1},{-1,0},{1,0}};
-        HashSet<String> set = new HashSet<>();
 
         int m = grid.length;
         int n = grid[0].length;
 
+        boolean[][] visited = new boolean[m][n];
+        int[][] neighbors = new int[][] { 
+            { -1, 0 }, 
+            { 1, 0 }, 
+            { 0, -1 }, 
+            { 0, 1 } 
+            };
 
         Deque<int[]> q = new ArrayDeque<>();
-        q.offer(new int []{row , col});
-        set.add(new String(""+row + col));
+        q.offer(new int[] { row, col });
+        visited[row][col] = true;
 
-        while(!q.isEmpty()){
+        while (!q.isEmpty()) {
 
-            int [] cell = q.poll();
-            
-            int i = cell[0];
-            int j = cell[1];
+            int[] cell = q.poll();
+            int r = cell[0];
+            int c = cell[1];
 
-            boolean isBorderCell = false;
+            boolean atTheBorder = false;
 
-            for (int [] adjacent : neighbors){
-                
-                int x = adjacent[0] + i;
-                int y = adjacent[1] + j;
+            for (int[] neighbor : neighbors) {
 
-                if (set.contains("" + x + y)){
+                int x = r + neighbor[0];
+                int y = c + neighbor[1];
+
+                if (isValid(x,y,m,n) && (!visited[x][y]) && grid[x][y] == grid[r][c]) {
+                    visited[x][y] = true;
+                    q.offer(new int[] { x, y });
+                } 
+                else if (!isValid(x , y , m , n) || (!visited[x][y] && grid[r][c] != grid[x][y])){
+                    atTheBorder = true;
                     continue;
                 }
-
-                else if ( isValid(x,y,m, n) && grid[x][y] == grid[i][j]){
-                    q.offer(new int[]{x , y});
-                    set.add("" + x + y);
-                }
-
-                else isBorderCell = true;
             }
-            if (isBorderCell){
-                grid[i][j] = color;
+            if (atTheBorder) {
+                grid[r][c] = color;
+                
             }
         }
         return grid;
+
     }
 }
