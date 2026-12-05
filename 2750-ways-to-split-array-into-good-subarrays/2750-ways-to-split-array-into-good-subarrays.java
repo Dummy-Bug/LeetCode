@@ -1,32 +1,25 @@
 class Solution {
+
+    private int MOD = 1000000007;
+
     public int numberOfGoodSubarraySplits(int[] nums) {
 
-        int MOD = 1000000007;
-        
-        int n = nums.length;
-        int i ;
-        for (i = 0; i < n; i++){
-            if (nums[i] == 1){
-                break;
+        long splits = 0l;
+
+        int prevIndex = -1;
+
+        for (int i = 0; i < nums.length; i++) {
+
+            if (nums[i] == 0)
+                continue;
+
+            if (prevIndex == -1) {
+                splits = 1;
+            } else {
+                splits = (splits * (i - prevIndex)) % MOD;
             }
+            prevIndex = i;
         }
-
-        if (i == n){
-            return 0;
-        }
-        
-        int j = i + 1;
-        long count = 1L;
-
-        while (j < n){
-
-            if (nums[j] == 1){
-                count = ( count * (j - i) )%MOD;
-                i = j;
-            }
-            j++;
-        }
-
-        return (int)count;
+        return (int)splits;
     }
 }
