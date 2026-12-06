@@ -129,6 +129,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2512-reward-top-k-students](https://github.com/Dummy-Bug/LeetCode/tree/master/2512-reward-top-k-students) |
 | [2536-increment-submatrices-by-one](https://github.com/Dummy-Bug/LeetCode/tree/master/2536-increment-submatrices-by-one) |
 | [2541-minimum-operations-to-make-array-equal-ii](https://github.com/Dummy-Bug/LeetCode/tree/master/2541-minimum-operations-to-make-array-equal-ii) |
+| [2567-minimum-score-by-changing-two-elements](https://github.com/Dummy-Bug/LeetCode/tree/master/2567-minimum-score-by-changing-two-elements) |
 | [2588-count-the-number-of-beautiful-subarrays](https://github.com/Dummy-Bug/LeetCode/tree/master/2588-count-the-number-of-beautiful-subarrays) |
 | [2592-maximize-greatness-of-an-array](https://github.com/Dummy-Bug/LeetCode/tree/master/2592-maximize-greatness-of-an-array) |
 | [2594-minimum-time-to-repair-cars](https://github.com/Dummy-Bug/LeetCode/tree/master/2594-minimum-time-to-repair-cars) |
@@ -302,6 +303,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2375-construct-smallest-number-from-di-string](https://github.com/Dummy-Bug/LeetCode/tree/master/2375-construct-smallest-number-from-di-string) |
 | [2522-partition-string-into-substrings-with-values-at-most-k](https://github.com/Dummy-Bug/LeetCode/tree/master/2522-partition-string-into-substrings-with-values-at-most-k) |
 | [2541-minimum-operations-to-make-array-equal-ii](https://github.com/Dummy-Bug/LeetCode/tree/master/2541-minimum-operations-to-make-array-equal-ii) |
+| [2567-minimum-score-by-changing-two-elements](https://github.com/Dummy-Bug/LeetCode/tree/master/2567-minimum-score-by-changing-two-elements) |
 | [2592-maximize-greatness-of-an-array](https://github.com/Dummy-Bug/LeetCode/tree/master/2592-maximize-greatness-of-an-array) |
 | [2745-construct-the-longest-new-string](https://github.com/Dummy-Bug/LeetCode/tree/master/2745-construct-the-longest-new-string) |
 | [2844-minimum-operations-to-make-a-special-number](https://github.com/Dummy-Bug/LeetCode/tree/master/2844-minimum-operations-to-make-a-special-number) |
@@ -387,6 +389,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2007-find-original-array-from-doubled-array](https://github.com/Dummy-Bug/LeetCode/tree/master/2007-find-original-array-from-doubled-array) |
 | [2300-successful-pairs-of-spells-and-potions](https://github.com/Dummy-Bug/LeetCode/tree/master/2300-successful-pairs-of-spells-and-potions) |
 | [2512-reward-top-k-students](https://github.com/Dummy-Bug/LeetCode/tree/master/2512-reward-top-k-students) |
+| [2567-minimum-score-by-changing-two-elements](https://github.com/Dummy-Bug/LeetCode/tree/master/2567-minimum-score-by-changing-two-elements) |
 | [2592-maximize-greatness-of-an-array](https://github.com/Dummy-Bug/LeetCode/tree/master/2592-maximize-greatness-of-an-array) |
 | [2779-maximum-beauty-of-an-array-after-applying-operation](https://github.com/Dummy-Bug/LeetCode/tree/master/2779-maximum-beauty-of-an-array-after-applying-operation) |
 | [3107-minimum-operations-to-make-median-of-array-equal-to-k](https://github.com/Dummy-Bug/LeetCode/tree/master/3107-minimum-operations-to-make-median-of-array-equal-to-k) |
