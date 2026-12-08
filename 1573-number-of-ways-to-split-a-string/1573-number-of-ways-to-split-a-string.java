@@ -1,53 +1,57 @@
 class Solution {
+    
+    private int MOD = 1000000007;
+
     public int numWays(String s) {
         
-        int count = 0;
+        int numOnes = 0;
+        int n = s.length();
 
-        for (char c : s.toCharArray()){
+        for (int i = 0; i < n; i++){
 
-            if (c == '1'){
-                count++;
-            }
+            if (s.charAt(i) == '1') numOnes++;
         }
 
-        if ((count%3) != 0){
-            return 0;
+        if ( (numOnes%3) != 0) return 0;
+
+        if (numOnes == 0) {
+            
+            int m = n - 2;
+
+            return (int)((((long)m)*((long)m+1)/2) % MOD);
         }
 
-        int MOD = 1000000007;
-
-        if (count == 0){
-
-            long n = (long)s.length();
-            long cuts = ((n-1)*(n-2))/2;
-            return (int)(cuts%MOD);
-        }
-
+        int requiredCount = numOnes/3;
+        long ans = 1L;
 
         int ones = 0;
-        int maxOnes = count / 3;
+        int numStrings = 0;
 
-        long cuts = 1L;
-        int prevOne = -1;
-
-        for (int i = 0; i < s.length(); i++){
-
-            char c  = s.charAt(i);
-            
-            if (c == '1'){
-                ones += 1;
-                if (ones == maxOnes){
-                    prevOne = i;
-                }
-            }
-            if (ones > maxOnes){
-                cuts = (cuts * (i - prevOne))%MOD;
-                ones = 1;
-                if (ones == maxOnes){
-                    prevOne = i;
-                }
-            }
+        int i = 0;
+        while (s.charAt(i) != '1'){
+            i++;
         }
-        return (int)cuts;
+
+        while ( i < n){
+
+            if (s.charAt(i) == '1'){
+                ones++;
+            }
+            
+            if (ones == requiredCount){
+                
+                int j = i + 1;
+                while (s.charAt(j) != '1'){
+                    j++;
+                }
+                ans = ( ans * (j - i) )%MOD;
+                numStrings++;
+                if (numStrings == 2) return (int)ans;
+                ones = 0;
+                i = j;
+            }
+            else i++;
+        }
+        return (int)ans;
     }
 }
