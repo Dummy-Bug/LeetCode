@@ -1,50 +1,58 @@
 class Solution {
+
+    private boolean isValid(int i, int j, int n) {
+
+        if (i >= n | j >= n || i < 0 || j < 0)
+            return false;
+        return true;
+    }
+
+    private void updateRows(int[][] grid, int n) {
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 1; j < n; j++) {
+                grid[i][j] += grid[i][j - 1];
+            }
+        }
+    }
+
+    private void updateColumns(int[][] grid, int n) {
+
+        for (int j = 0; j < n; j++){
+            for (int i = 1; i < n; i++){
+                grid[i][j] += grid[i - 1][j];
+            }
+        }
+    }
+
     public int[][] rangeAddQueries(int n, int[][] queries) {
 
-        int [][] matrix = new int[n][n];
-        
-        for (int[] query : queries){
+        int[][] grid = new int[n][n];
 
-            int topRow = query[0];
-            int topCol = query[1];
-            int bottomRow = query[2];
-            int bottomCol = query[3];
+        for (int[] query : queries) {
 
-            matrix[topRow][topCol] += 1;
+            int rf = query[0];
+            int cf = query[1];
 
-            if (bottomCol + 1 != n){
-                matrix[topRow][bottomCol + 1] -= 1;
+            int rl = query[2];
+            int cl = query[3];
 
+            grid[rf][cf] += 1;
+
+            if (isValid(rl + 1, cf , n)) {
+                grid[rl + 1][cf] += -1;
             }
-            if (bottomRow + 1 != n){
-                matrix[bottomRow + 1][topCol] -= 1;
+            if (isValid(rf, cl + 1 , n)) {
+                grid[rf][cl + 1] += -1;
             }
-
-            if (bottomRow + 1 != n && bottomCol + 1 != n){
-                matrix[bottomRow + 1][bottomCol + 1] += 1;
-            }
-        }
-
-        for (int i = 0; i < n; i++){
-            for (int j = 0; j < n; j++){
-
-                if (j == 0){
-                    continue;
-                }
-                matrix[i][j] = matrix[i][j] + matrix[i][j-1] ;
+            if (isValid(rl + 1, cl + 1 , n)) {
+                grid[rl + 1][cl + 1] += 1;
             }
         }
 
-        for (int i = 0; i < n; i++){
-            for (int j = 0; j < n; j++){
+        updateRows(grid, n);
+        updateColumns(grid, n);
 
-                if (i == 0){
-                    continue;
-                }
-
-                matrix[i][j] = matrix[i][j] + matrix[i-1][j];
-            }
-        }
-        return matrix;
+        return grid;
     }
 }
