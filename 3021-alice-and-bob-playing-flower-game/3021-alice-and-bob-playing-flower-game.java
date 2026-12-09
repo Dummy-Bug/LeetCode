@@ -1,33 +1,12 @@
 class Solution {
-
-    private long getPairs(int num , int x, int y){
-
-        long totalPairs = num - 1;
-        int min = Math.min(x,y);
-        
-
-        if (min >= totalPairs){
-            return totalPairs;
-        }
-        long possiblePairs = min;
-
-        int max = Math.max(x,y);
-        if (totalPairs > max){
-            return possiblePairs - (totalPairs - max);
-        }
-        return possiblePairs;
-    }
-
     public long flowerGame(int n, int m) {
-
-        int maxNumber = m + n;
-        long pairs = 0;
-
-        for (int num = 3; num <= maxNumber; num +=2){
-
-            pairs += getPairs(num,n,m);
-        }
-        return pairs;
         
+        int even1 = n / 2 ;
+        int even2 = m / 2 ;
+
+        int odd1 = n%2 == 0 ? n / 2 : (n / 2) + 1 ;
+        int odd2 = m%2 == 0 ? m / 2 : (m / 2) + 1 ;
+
+        return (long)odd1 * even2 + (long)odd2 * even1;
     }
 }
