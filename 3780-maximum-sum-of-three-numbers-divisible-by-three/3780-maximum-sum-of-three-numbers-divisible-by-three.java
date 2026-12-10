@@ -1,41 +1,46 @@
-class Solution {                                                              
-      public int maximumSum(int[] nums) {
-                                                                                
-          HashMap<Integer, ArrayList<Integer>> map = new HashMap<>();           
-                                                                                
-          for (int i = 0; i < nums.length; i++) {                               
-              int mod = nums[i] % 3;                        
-              ArrayList<Integer> list = map.getOrDefault(mod, new
-  ArrayList<>());                                                               
-              list.add(nums[i]);
-              map.put(mod, list);                                               
-          }                                                 
+class Solution {
+    public int maximumSum(int[] nums) {
 
-          for (ArrayList<Integer> list : map.values()) {                        
-              list.sort(Collections.reverseOrder());
-              while (list.size() > 3) list.remove(list.size() - 1);             
-          }                                                 
+        Arrays.sort(nums);
+        
+        Map<Integer , List<Integer>> map = new HashMap<>();
 
-          int max1 = 0, max2 = 0, max3 = 0, maxSum = 0;                         
-   
-          for (int i = 0; i < 3; i++) {                                         
-              ArrayList<Integer> list = map.getOrDefault(i, new ArrayList<>());
-                                                                                
-              if (list.size() == 3) {
-                  int sum = list.get(0) + list.get(1) + list.get(2);            
-                  maxSum = Math.max(maxSum, sum);           
-              }                                                                 
-   
-              if (!list.isEmpty()) {                                            
-                  if (i == 0) max1 = list.get(0);           
-                  if (i == 1) max2 = list.get(0);
-                  if (i == 2) max3 = list.get(0);                               
-              }
-          }                                                                     
-                                                            
-          if (max1 != 0 && max2 != 0 && max3 != 0) {                            
-              return Math.max(maxSum, max1 + max2 + max3);
-          }                                                                     
-          return maxSum;                                    
-      }
-  }
+        for (int num : nums){
+            List<Integer> mods = map.getOrDefault(num % 3 , new ArrayList<>());
+            mods.add(num);
+            map.put(num %3 , mods);
+        }   
+
+        System.out.println(map);
+
+        int ans = 0;
+        int [] max = new int[3];
+        Arrays.fill(max , -1);
+
+        for (int i = 0; i < 3; i++){
+
+            List<Integer> mods = map.getOrDefault(i , new ArrayList<>());
+
+            if (!mods.isEmpty()){
+
+                int m1 = mods.get(mods.size() - 1);
+                
+                if (mods.size() >= 3){
+
+                    int m2 = mods.get(mods.size() - 2);
+                    int m3 = mods.get(mods.size() - 3);
+
+                    ans = Math.max(ans , m1 + m2 + m3);
+                }
+
+                max[i] = m1;
+            }
+        }
+        int oneMore = 0;
+        for (int num : max){
+            if (num == -1) return ans;
+            oneMore += num;
+        }
+        return Math.max(ans , oneMore);
+    }
+}
