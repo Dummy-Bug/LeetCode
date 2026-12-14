@@ -142,6 +142,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2874-maximum-value-of-an-ordered-triplet-ii](https://github.com/Dummy-Bug/LeetCode/tree/master/2874-maximum-value-of-an-ordered-triplet-ii) |
 | [2909-minimum-sum-of-mountain-triplets-ii](https://github.com/Dummy-Bug/LeetCode/tree/master/2909-minimum-sum-of-mountain-triplets-ii) |
 | [2915-length-of-the-longest-subsequence-that-sums-to-target](https://github.com/Dummy-Bug/LeetCode/tree/master/2915-length-of-the-longest-subsequence-that-sums-to-target) |
+| [2918-minimum-equal-sum-of-two-arrays-after-replacing-zeros](https://github.com/Dummy-Bug/LeetCode/tree/master/2918-minimum-equal-sum-of-two-arrays-after-replacing-zeros) |
 | [2958-length-of-longest-subarray-with-at-most-k-frequency](https://github.com/Dummy-Bug/LeetCode/tree/master/2958-length-of-longest-subarray-with-at-most-k-frequency) |
 | [2970-count-the-number-of-incremovable-subarrays-i](https://github.com/Dummy-Bug/LeetCode/tree/master/2970-count-the-number-of-incremovable-subarrays-i) |
 | [2997-minimum-number-of-operations-to-make-array-xor-equal-to-k](https://github.com/Dummy-Bug/LeetCode/tree/master/2997-minimum-number-of-operations-to-make-array-xor-equal-to-k) |
@@ -310,6 +311,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2592-maximize-greatness-of-an-array](https://github.com/Dummy-Bug/LeetCode/tree/master/2592-maximize-greatness-of-an-array) |
 | [2745-construct-the-longest-new-string](https://github.com/Dummy-Bug/LeetCode/tree/master/2745-construct-the-longest-new-string) |
 | [2844-minimum-operations-to-make-a-special-number](https://github.com/Dummy-Bug/LeetCode/tree/master/2844-minimum-operations-to-make-a-special-number) |
+| [2918-minimum-equal-sum-of-two-arrays-after-replacing-zeros](https://github.com/Dummy-Bug/LeetCode/tree/master/2918-minimum-equal-sum-of-two-arrays-after-replacing-zeros) |
 | [3107-minimum-operations-to-make-median-of-array-equal-to-k](https://github.com/Dummy-Bug/LeetCode/tree/master/3107-minimum-operations-to-make-median-of-array-equal-to-k) |
 | [3207-maximum-points-after-enemy-battles](https://github.com/Dummy-Bug/LeetCode/tree/master/3207-maximum-points-after-enemy-battles) |
 | [3228-maximum-number-of-operations-to-move-ones-to-the-end](https://github.com/Dummy-Bug/LeetCode/tree/master/3228-maximum-number-of-operations-to-move-ones-to-the-end) |
