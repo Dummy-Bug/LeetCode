@@ -1,42 +1,41 @@
 class Solution {
+    
+    int MOD = 1000000007;
+    Long [][][] dp;
 
     public int countPathsWithXorValue(int[][] grid, int k) {
         
-        int MOD = 1000000007;
         int m = grid.length;
         int n = grid[0].length;
-        int [][][] dp = new int[m][n][16];
-        
-        for (int x = 0; x < 16; x++){
+        dp = new Long[m][n][100];
 
-            if ( grid[0][0] == x ){
-                dp[0][0][x] = 1;
-            }
+        return (int)helper(grid , m - 1, n - 1, k);
+    }
+
+    private boolean isValid(int r, int c, int m , int n){
+        if (r < 0 || r == m || c < 0 || c == n) return false;
+        return true;
+    }
+
+    private long helper(int [][] grid, int i , int j , int xor){
+
+        if (i == 0 && j == 0){
+            if (grid[0][0] == xor) return 1L;
+            return 0L;
         }
 
-        for (int i = 0 ; i < m; i++){
-            for (int j = 0; j < n; j++){
-                for (int x = 0; x < 16; x++){
 
-                    if (i == 0 && j == 0){
-                        continue;
-                    }
-                    int xor = grid[i][j] ^ x;
+        if (dp[i][j][xor] != null) return dp[i][j][xor];
 
-                    if (i == 0){
-                        dp[0][j][x] = dp[0][j-1][xor]; 
-                    }
-                    else if (j == 0){
-                        dp[i][0][x] = dp[i-1][0][xor];
-                    }
-                    else {
-                        dp[i][j][x] = (dp[i-1][j][xor] + dp[i][j-1][xor])%MOD; 
-                    }
-                }
-            }
+        long countLeft = 0L;
+        if (isValid(i - 1, j , grid.length , grid[0].length)){
+            countLeft = helper(grid , i - 1, j , xor ^ grid[i][j]);
+        }
+        long countAbove = 0L;
+        if (isValid(i , j - 1, grid.length , grid[0].length)){
+            countAbove = helper(grid , i, j - 1 , xor ^ grid[i][j]);
         }
 
-        return dp[m-1][n-1][k];
-        
+        return dp[i][j][xor] = (countLeft + countAbove) % MOD;
     }
 }
