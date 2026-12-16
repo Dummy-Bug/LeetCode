@@ -1,94 +1,78 @@
-import java.util.HashSet;
-import java.util.Set;
-
 class Solution {
 
-    private class DSU {
+    int [] parent;
 
-        int[] parent;
-        int[] size;
+    private int findParent(int x){
 
-        DSU(int n) {
-            parent = new int[n];
-            size = new int[n];
-            buildParent(n); 
+        if (parent[x] != x){
+            return parent[x] = findParent(parent[x]);
         }
+        return x;
+    }
 
-        private void buildParent(int n) {
-            for (int i = 0; i < n; i++) {
-                parent[i] = i;
-                size[i] = 1; 
+    private void setParent(int x , int y){
+        
+        int px = findParent(x);
+        int py = findParent(y);
+
+        if (px < py){
+            parent[py] = px;
+        }
+        else parent[px] = py;
+    }
+
+    private boolean intersect(Set<Integer> prop1 , Set<Integer> prop2 , int k ){
+
+        for (int i : prop1){
+            if (prop2.contains(i)){
+                k--;
             }
         }
 
-        public int getParent(int node) {
-            if (parent[node] == node) {
-                return node;
-            }
-            return parent[node] = getParent(parent[node]); 
-        }
-
-        private int getSize(int node) {
-            return size[node];
-        }
-
-        public void addToGraph(int x, int y) {
-            int px = getParent(x);
-            int py = getParent(y);
-
-            if (px == py) {
-                return;
-            }
-            
-            int sx = getSize(px); 
-            int sy = getSize(py);
-
-            if (sx >= sy) {
-                size[px] += size[py];
-                parent[py] = px; 
-            } else {
-                size[py] += size[px];
-                parent[px] = py; 
-            }
-        }
+        return k <= 0 ;
     }
 
     public int numberOfComponents(int[][] properties, int k) {
+
+        List<Set<Integer>> props = new ArrayList<>();
         
-        int n = properties.length; 
-        DSU dsu = new DSU(n);
+        int n = properties.length;
+
+        parent = new int[n];
 
         for (int i = 0; i < n; i++) {
             
-            Set<Integer> s1 = new HashSet<>();
-            for (int val : properties[i]) {
-                s1.add(val);
-            }
-            
-            for (int j = i + 1; j < n; j++) {
-                int count = 0;
-                Set<Integer> s2 = new HashSet<>();
+            Set<Integer> set = new HashSet<>();
 
-                for (int integer : properties[j]) {
-                    s2.add(integer);
-                }
-                
-                for (int val : s1) {
-                    if (s2.contains(val)) {
-                        count++;
-                    }
-                }
-                if (count >= k) {
-                    dsu.addToGraph(i, j); 
-                }
+            for (int num : properties[i]){
+                set.add(num);
             }
+
+            props.add(set);
+            parent[i] = i;
+
         }
-        
-        int ans = 0;
-        for (int i = 0; i < n; i++) {
-            if (dsu.getParent(i) == i) { 
-                ans += 1;
+
+        for (int i = 0; i < n; i++){
+
+            Set<Integer> prop1 = props.get(i);
+
+            for (int j = i + 1; j < n; j++){
+                
+                Set<Integer> prop2 = props.get(j);
+
+                if (intersect(prop1 , prop2 , k)){
+                    setParent(i , j);
+                }
+            
             }
+
+        }
+
+        int ans = 0;
+
+        for (int i = 0; i < n; i++){
+            if (parent[i] == i) ans++;
         }
         return ans;
     }
