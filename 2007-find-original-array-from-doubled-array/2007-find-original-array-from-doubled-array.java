@@ -1,76 +1,45 @@
 class Solution {
-    public int[] findOriginalArray(int[] nums) {
+    public int[] findOriginalArray(int[] changed) {
+
+
         
-        int n = nums.length;
+        Map<Integer , Deque<Integer>> map = new HashMap<>();
 
-        if ((n&1) == 1){
-            return new int[]{};
-        }
+        int n = changed.length;
 
-        int countZero = 0;
-        Map<Integer,Deque<Integer>> map = new HashMap<>();
+        if (n %2 != 0) return new int[0];
 
-        Arrays.sort(nums);
+        Arrays.sort(changed);
 
         for (int i = 0; i < n; i++){
 
-            int num = nums[i];
-
-            if (num == 0){
-                countZero++;
-                continue;
-            }
-            Deque<Integer> stack;
-
-            if (!map.containsKey(num)){
-                stack = new ArrayDeque<>();
-            }
-            else{
-                stack = map.get(num);
-            }
+            Deque<Integer> stack = map.getOrDefault(changed[i] , new ArrayDeque<>());
             stack.push(i);
-            map.put(num,stack);
+            map.put(changed[i] , stack);
         }
 
-        if ((countZero%2) != 0){
-            return new int[]{};
+        Set<Integer> marked = new HashSet<>();
+
+        int [] ans = new int[n/2];
+        int k = 0;
+
+        for (int i = 0; i < n; i++){
+
+            if (marked.contains(i)) continue;
+
+            Deque<Integer> stack = map.getOrDefault(2 * changed[i] , new ArrayDeque<>());
+
+            if (stack.isEmpty()) return new int[0];
+
+            int poppedIndex = stack.pop();
+
+            map.put(2 * changed[i] , stack);
+            ans[k] = changed[i];
+            k++;
+            marked.add(poppedIndex);
         }
 
-        int[] ans = new int[n/2];
-        int j = 0;
-        for (int i = 0; i < countZero/2; i++){
-            ans[j] = 0;
-            j++;
-        }
-
-        Set<Integer> set = new HashSet<>();
-
-        for (int i = countZero; i < n; i++){
-
-            int num = nums[i];
-
-            if (set.contains(i)){
-                continue;
-            }
-
-            if (!map.containsKey(2*nums[i])){
-                return new int[]{};
-            }
-
-            Deque<Integer> stack = map.get(2*nums[i]);
-            int index = stack.pop();
-
-            if (stack.isEmpty()){
-                map.remove(2*num);
-            }
-            else {
-                map.put(2*num,stack);
-            }
-
-            set.add(index);
-            ans[j] = num;
-            j++;
-        }
         return ans;
+
     }
 }
