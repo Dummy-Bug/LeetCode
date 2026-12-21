@@ -100,6 +100,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1109-corporate-flight-bookings](https://github.com/Dummy-Bug/LeetCode/tree/master/1109-corporate-flight-bookings) |
 | [1144-decrease-elements-to-make-array-zigzag](https://github.com/Dummy-Bug/LeetCode/tree/master/1144-decrease-elements-to-make-array-zigzag) |
 | [1218-longest-arithmetic-subsequence-of-given-difference](https://github.com/Dummy-Bug/LeetCode/tree/master/1218-longest-arithmetic-subsequence-of-given-difference) |
+| [1253-reconstruct-a-2-row-binary-matrix](https://github.com/Dummy-Bug/LeetCode/tree/master/1253-reconstruct-a-2-row-binary-matrix) |
 | [1268-search-suggestions-system](https://github.com/Dummy-Bug/LeetCode/tree/master/1268-search-suggestions-system) |
 | [1310-xor-queries-of-a-subarray](https://github.com/Dummy-Bug/LeetCode/tree/master/1310-xor-queries-of-a-subarray) |
 | [1423-maximum-points-you-can-obtain-from-cards](https://github.com/Dummy-Bug/LeetCode/tree/master/1423-maximum-points-you-can-obtain-from-cards) |
@@ -296,6 +297,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0954-array-of-doubled-pairs](https://github.com/Dummy-Bug/LeetCode/tree/master/0954-array-of-doubled-pairs) |
 | [0969-pancake-sorting](https://github.com/Dummy-Bug/LeetCode/tree/master/0969-pancake-sorting) |
 | [1144-decrease-elements-to-make-array-zigzag](https://github.com/Dummy-Bug/LeetCode/tree/master/1144-decrease-elements-to-make-array-zigzag) |
+| [1253-reconstruct-a-2-row-binary-matrix](https://github.com/Dummy-Bug/LeetCode/tree/master/1253-reconstruct-a-2-row-binary-matrix) |
 | [1400-construct-k-palindrome-strings](https://github.com/Dummy-Bug/LeetCode/tree/master/1400-construct-k-palindrome-strings) |
 | [1673-find-the-most-competitive-subsequence](https://github.com/Dummy-Bug/LeetCode/tree/master/1673-find-the-most-competitive-subsequence) |
 | [1963-minimum-number-of-swaps-to-make-the-string-balanced](https://github.com/Dummy-Bug/LeetCode/tree/master/1963-minimum-number-of-swaps-to-make-the-string-balanced) |
@@ -697,6 +699,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0063-unique-paths-ii](https://github.com/Dummy-Bug/LeetCode/tree/master/0063-unique-paths-ii) |
 | [1034-coloring-a-border](https://github.com/Dummy-Bug/LeetCode/tree/master/1034-coloring-a-border) |
+| [1253-reconstruct-a-2-row-binary-matrix](https://github.com/Dummy-Bug/LeetCode/tree/master/1253-reconstruct-a-2-row-binary-matrix) |
 | [1992-find-all-groups-of-farmland](https://github.com/Dummy-Bug/LeetCode/tree/master/1992-find-all-groups-of-farmland) |
 | [2536-increment-submatrices-by-one](https://github.com/Dummy-Bug/LeetCode/tree/master/2536-increment-submatrices-by-one) |
 | [2684-maximum-number-of-moves-in-a-grid](https://github.com/Dummy-Bug/LeetCode/tree/master/2684-maximum-number-of-moves-in-a-grid) |
