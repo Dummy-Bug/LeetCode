@@ -1,59 +1,56 @@
 class Solution {
-    
-    Map<Integer,List<Integer>> map;
-
-    private int[] helper(int source){
-
-        Set<Integer> visited = new HashSet<>();
-        List<Integer> ans = new ArrayList<>();
-
-        Deque<Integer> q = new ArrayDeque<>();
-        q.offer(source);
-        visited.add(source);
-
-        while(!q.isEmpty()){
-
-            int u = q.poll();
-            ans.add(u);
-
-            for (Integer neighbor : map.get(u)){
-
-                if (!visited.contains(neighbor)){
-                    q.offer(neighbor);
-                    visited.add(neighbor);
-                }
-            }
-
-        }
-        int [] array = new int [ans.size()];
-        for (int i = 0; i < ans.size(); i++){
-            array[i] = ans.get(i);
-        } 
-        return array;
-    }
-
     public int[] restoreArray(int[][] adjacentPairs) {
-        
-        map = new HashMap<>();
 
-        for (int[] pair : adjacentPairs){
+        Map<Integer , List<Integer>> map = new HashMap<>();
+        int n = adjacentPairs.length + 1;      // elements = pairs + 1
 
-            int u = pair[0];
-            int v = pair[1];
+        for (int i = 0; i < n - 1; i++){       // still loops over the pairs
 
-            map.computeIfAbsent(u, k -> new ArrayList<>()).add(v);
-            map.computeIfAbsent(v, k -> new ArrayList<>()).add(u);
+            int [] pair = adjacentPairs[i];
+
+            List<Integer> l1 = map.getOrDefault(pair[0] , new ArrayList<>());
+            List<Integer> l2 = map.getOrDefault(pair[1] , new ArrayList<>());
+
+            l1.add(pair[1]);
+            l2.add(pair[0]);
+
+            map.put(pair[0] , l1);
+            map.put(pair[1] , l2);
         }
 
-        int source = 0;
-        for (Map.Entry<Integer,List<Integer>> entry : map.entrySet()){
-            
+        int element = -1;
+
+        for (Map.Entry<Integer , List<Integer>> entry : map.entrySet()){
+
             if (entry.getValue().size() == 1){
-                source = entry.getKey();
+                element = entry.getKey();
                 break;
             }
-
         }
-        return helper(source);
+
+        int [] ans = new int[n];
+
+        Set<Integer> set = new HashSet<>();
+        set.add(element);
+
+        int i = 0;
+        while(i < n){
+
+            List<Integer> pairList = map.get(element);
+
+            ans[i] = element;
+            i++;
+
+            if (!set.contains(pairList.get(0))){
+                element = pairList.get(0);
+            }
+            else {
+                if (pairList.size() == 2){
+                   element = pairList.get(1);
+                }
+            }
+            set.add(element);
+        }
+        return ans;
     }
 }
