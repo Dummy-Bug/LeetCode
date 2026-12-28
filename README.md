@@ -129,6 +129,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2233-maximum-product-after-k-increments](https://github.com/Dummy-Bug/LeetCode/tree/master/2233-maximum-product-after-k-increments) |
 | [2300-successful-pairs-of-spells-and-potions](https://github.com/Dummy-Bug/LeetCode/tree/master/2300-successful-pairs-of-spells-and-potions) |
 | [2364-count-number-of-bad-pairs](https://github.com/Dummy-Bug/LeetCode/tree/master/2364-count-number-of-bad-pairs) |
+| [2365-task-scheduler-ii](https://github.com/Dummy-Bug/LeetCode/tree/master/2365-task-scheduler-ii) |
 | [2447-number-of-subarrays-with-gcd-equal-to-k](https://github.com/Dummy-Bug/LeetCode/tree/master/2447-number-of-subarrays-with-gcd-equal-to-k) |
 | [2456-most-popular-video-creator](https://github.com/Dummy-Bug/LeetCode/tree/master/2456-most-popular-video-creator) |
 | [2461-maximum-sum-of-distinct-subarrays-with-length-k](https://github.com/Dummy-Bug/LeetCode/tree/master/2461-maximum-sum-of-distinct-subarrays-with-length-k) |
@@ -223,6 +224,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2007-find-original-array-from-doubled-array](https://github.com/Dummy-Bug/LeetCode/tree/master/2007-find-original-array-from-doubled-array) |
 | [2131-longest-palindrome-by-concatenating-two-letter-words](https://github.com/Dummy-Bug/LeetCode/tree/master/2131-longest-palindrome-by-concatenating-two-letter-words) |
 | [2364-count-number-of-bad-pairs](https://github.com/Dummy-Bug/LeetCode/tree/master/2364-count-number-of-bad-pairs) |
+| [2365-task-scheduler-ii](https://github.com/Dummy-Bug/LeetCode/tree/master/2365-task-scheduler-ii) |
 | [2456-most-popular-video-creator](https://github.com/Dummy-Bug/LeetCode/tree/master/2456-most-popular-video-creator) |
 | [2461-maximum-sum-of-distinct-subarrays-with-length-k](https://github.com/Dummy-Bug/LeetCode/tree/master/2461-maximum-sum-of-distinct-subarrays-with-length-k) |
 | [2512-reward-top-k-students](https://github.com/Dummy-Bug/LeetCode/tree/master/2512-reward-top-k-students) |
@@ -680,6 +682,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1503-last-moment-before-all-ants-fall-out-of-a-plank](https://github.com/Dummy-Bug/LeetCode/tree/master/1503-last-moment-before-all-ants-fall-out-of-a-plank) |
 | [1583-count-unhappy-friends](https://github.com/Dummy-Bug/LeetCode/tree/master/1583-count-unhappy-friends) |
 | [2211-count-collisions-on-a-road](https://github.com/Dummy-Bug/LeetCode/tree/master/2211-count-collisions-on-a-road) |
+| [2365-task-scheduler-ii](https://github.com/Dummy-Bug/LeetCode/tree/master/2365-task-scheduler-ii) |
 | [3412-find-mirror-score-of-a-string](https://github.com/Dummy-Bug/LeetCode/tree/master/3412-find-mirror-score-of-a-string) |
 | [3679-minimum-discards-to-balance-inventory](https://github.com/Dummy-Bug/LeetCode/tree/master/3679-minimum-discards-to-balance-inventory) |
 ## Two Pointers
