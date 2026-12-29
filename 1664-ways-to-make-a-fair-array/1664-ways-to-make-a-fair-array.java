@@ -1,62 +1,61 @@
 class Solution {
     public int waysToMakeFair(int[] nums) {
-        
+
         int n = nums.length;
-        long totalSum = 0;
 
-        long[] odd = new long  [n];
-        long[] even = new long [n];
+        int[] oddRight = new int[n];
+        int[] evenRight = new int[n];
 
-        if (((n-1)&1  )== 1){
-            even[n-1] = 0L;
-            odd[n-1] = nums[n-1];
+        if ((n & 1) == 1) {
+            evenRight[n - 1] = nums[n - 1];
+            oddRight[n - 1] = 0;
+        } else {
+            oddRight[n - 1] = nums[n - 1];
+            evenRight[n - 1] = 0;
         }
-        else {
-            even[n-1] = nums[n-1];
-            odd[n-1] = 0L;
-        }
-        
-        totalSum = nums[n-1];
 
-        for (int i = n-2; i >= 0; i--){
-            
-            if ((i&1) == 1){
-                even[i] = even[i+1];
-                odd[i] = nums[i] + odd[i+1];
+        for (int i = n - 2; i >= 0; i--) {
+
+            if ((i & 1) == 1) {
+                oddRight[i] = nums[i] + oddRight[i + 1];
+                evenRight[i] = evenRight[i + 1];
+            } else {
+                evenRight[i] = nums[i] + evenRight[i + 1];
+                oddRight[i] = oddRight[i + 1];
             }
-            else{
-                even[i] = nums[i] + even[i+1];
-                odd[i] = odd[i+1];
-            }
-            totalSum += nums[i];
         }
 
+        int ans = 0;
+        int evenSum = 0;
+        int oddSum = 0;
 
-        long evenSum = 0;
-        long oddSum = 0;
-        int count = 0;
+        for (int i = 0; i < n; i++) {
 
-        for (int i = 0; i < n ; i++){
+            int totalOddSum = oddSum;
+            int totalEvenSum = evenSum;
 
-            if ((i&1) == 1){
+            if ((i + 1) < n) {
+                totalOddSum += evenRight[i + 1];
+                totalEvenSum += oddRight[i + 1];
+            }
+
+            if ((i & 1) == 1) {
                 
-                long totalOddSum = oddSum + even[i];
-                
-                if (2*totalOddSum == (totalSum - nums[i])){
-                    count++;
-                }
                 oddSum += nums[i];
-            }
-            else {
+                
+                if (totalOddSum == totalEvenSum)
+                    ans++;
 
-                long totalEvenSum = evenSum + odd[i];
-
-                if (2*totalEvenSum == (totalSum - nums[i])){
-                    count++;
-                }
+            } else {
+                
                 evenSum += nums[i];
+
+                if (totalOddSum == totalEvenSum)
+                    ans++;
+                
             }
         }
-        return count;
+
+        return ans;
     }
 }
