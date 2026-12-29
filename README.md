@@ -138,6 +138,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2536-increment-submatrices-by-one](https://github.com/Dummy-Bug/LeetCode/tree/master/2536-increment-submatrices-by-one) |
 | [2541-minimum-operations-to-make-array-equal-ii](https://github.com/Dummy-Bug/LeetCode/tree/master/2541-minimum-operations-to-make-array-equal-ii) |
 | [2567-minimum-score-by-changing-two-elements](https://github.com/Dummy-Bug/LeetCode/tree/master/2567-minimum-score-by-changing-two-elements) |
+| [2580-count-ways-to-group-overlapping-ranges](https://github.com/Dummy-Bug/LeetCode/tree/master/2580-count-ways-to-group-overlapping-ranges) |
 | [2588-count-the-number-of-beautiful-subarrays](https://github.com/Dummy-Bug/LeetCode/tree/master/2588-count-the-number-of-beautiful-subarrays) |
 | [2592-maximize-greatness-of-an-array](https://github.com/Dummy-Bug/LeetCode/tree/master/2592-maximize-greatness-of-an-array) |
 | [2594-minimum-time-to-repair-cars](https://github.com/Dummy-Bug/LeetCode/tree/master/2594-minimum-time-to-repair-cars) |
@@ -408,6 +409,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [2456-most-popular-video-creator](https://github.com/Dummy-Bug/LeetCode/tree/master/2456-most-popular-video-creator) |
 | [2512-reward-top-k-students](https://github.com/Dummy-Bug/LeetCode/tree/master/2512-reward-top-k-students) |
 | [2567-minimum-score-by-changing-two-elements](https://github.com/Dummy-Bug/LeetCode/tree/master/2567-minimum-score-by-changing-two-elements) |
+| [2580-count-ways-to-group-overlapping-ranges](https://github.com/Dummy-Bug/LeetCode/tree/master/2580-count-ways-to-group-overlapping-ranges) |
 | [2592-maximize-greatness-of-an-array](https://github.com/Dummy-Bug/LeetCode/tree/master/2592-maximize-greatness-of-an-array) |
 | [2779-maximum-beauty-of-an-array-after-applying-operation](https://github.com/Dummy-Bug/LeetCode/tree/master/2779-maximum-beauty-of-an-array-after-applying-operation) |
 | [3107-minimum-operations-to-make-median-of-array-equal-to-k](https://github.com/Dummy-Bug/LeetCode/tree/master/3107-minimum-operations-to-make-median-of-array-equal-to-k) |
