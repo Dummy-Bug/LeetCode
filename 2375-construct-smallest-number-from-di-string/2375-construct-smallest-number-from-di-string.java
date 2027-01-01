@@ -1,23 +1,73 @@
 class Solution {
+
+    StringBuilder ans = new StringBuilder();
+
     public String smallestNumber(String pattern) {
+        
+        
         int n = pattern.length();
-        char[] res = new char[n + 1];
-        for (int i = 0; i <= n; i++) res[i] = (char) ('1' + i);
 
-        int i = 0;
-        while (i < n) {
-            int j = i;
-            while (j < n && pattern.charAt(j) == 'D') j++;
-            reverse(res, i, j);
-            i = Math.max(j, i + 1);
+        for (int i = n + 1; i >= 1; i--){
+            this.ans.append(i);
         }
-        return new String(res);
+
+        for (int i = 1; i <= n + 1; i++){
+            
+            StringBuilder sb = new StringBuilder();
+            sb.append(i);
+
+            HashSet<Integer> set = new HashSet<>();
+            set.add(i);
+
+            helper(pattern, 0 , i, sb , set);
+        }
+        return ans.toString();
     }
 
-    private void reverse(char[] a, int lo, int hi) {
-        while (lo < hi) {
-            char t = a[lo]; a[lo] = a[hi]; a[hi] = t;
-            lo++; hi--;
+    private void helper(String pattern , int index , int prev , StringBuilder sb , HashSet<Integer> set){
+
+        int n = pattern.length();
+
+        if (index == n){
+
+            if (sb.length() != n + 1) return ;
+
+            if (sb.compareTo(ans) < 0){
+                this.ans = new StringBuilder(sb);
+            }
+            return ;
+        }
+
+        if (pattern.charAt(index) == 'I'){
+            
+            for (int i = prev + 1; i <= n + 1; i++){
+
+                if (set.add(i)){
+                    sb.append(i);
+                    helper(pattern , index + 1 , i , sb , set);
+                    set.remove(i);
+                    sb.deleteCharAt(sb.length() - 1);
+                }
+            }
+        }
+        else {
+
+            for (int i = prev - 1; i >= 1; i--){
+
+                if (set.add(i)){
+                    sb.append(i);
+                    helper(pattern , index + 1, i , sb , set);
+                    set.remove(i);
+                    sb.deleteCharAt(sb.length() - 1);
+                }
+            }
         }
     }
+
+
+
+
+
+
+
 }
